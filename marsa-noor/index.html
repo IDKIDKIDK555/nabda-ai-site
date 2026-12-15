@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marsa Noor — Villa 09, Lagoon Row</title>
-<meta name="description" content="A scroll-driven flight from the sky over a lagoon community into Villa 09: street, front door, living room, terrace. Rendered live in your browser.">
+<meta name="description" content="Scroll to fly from the sky over a lagoon community into Villa 09: down the lane, through the front door, out to the pool.">
 <meta name="theme-color" content="#14110f">
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
+<video id="film" muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
 <div id="grain" aria-hidden="true"></div>
 
 <!-- Loader -->
@@ -35,22 +35,22 @@
 </header>
 
 <!-- Chapter copy -->
-<section class="copy" data-a="-1" data-b="0.12" id="c-shore">
+<section class="copy" data-a="-1" data-b="0.1" id="c-shore">
   <p class="eyebrow">Marsa Noor · Ras Al Khaimah</p>
   <h1 class="title"><span>Drop</span> <span>your</span> <span><em>pin.</em></span></h1>
-  <p class="body">Fifty-four villas on a lagoon that faces the sunrise. One is still free. Scroll, and we'll fly you to it.</p>
+  <p class="body">Villas on a lagoon that faces the sunrise. One is still free. Scroll, and we'll fly you to it.</p>
 </section>
 
-<section class="copy" data-a="0.205" data-b="0.335" id="c-lane">
+<section class="copy" data-a="0.15" data-b="0.27" id="c-lane">
   <p class="eyebrow">Lane 03 · Lagoon Row</p>
   <h2 class="title"><span>Water</span> <span>on</span> <span>one</span> <span>side.</span><br><span><em>Shade</em></span> <span>on</span> <span>the</span> <span>other.</span></h2>
-  <p class="body">Every east-side plot backs onto the lagoon. Date palms line the lane every sixteen metres.</p>
+  <p class="body">Every plot on the east side backs onto the lagoon. Date palms line the whole lane.</p>
 </section>
 
-<section class="copy" data-a="0.365" data-b="0.455" id="c-villa">
+<section class="copy" data-a="0.3" data-b="0.4" id="c-villa">
   <p class="eyebrow">Villa 09</p>
   <h2 class="title"><span>The</span> <span>last</span> <span>one</span><br><span>on</span> <span>the</span> <span><em>water.</em></span></h2>
-  <p class="body">Five bedrooms, a 14-metre pool, and a pivot door 3.6 metres tall. Walk in.</p>
+  <p class="body">Five bedrooms, an infinity pool, and a front door taller than the ceiling of most homes. Walk in.</p>
 </section>
 
 <!-- Lane picker -->
@@ -62,9 +62,6 @@
     <span data-lane="0"></span><span data-lane="1"></span><span data-lane="2"></span>
   </div>
 </aside>
-
-<!-- 3D pins -->
-<div id="pins" aria-hidden="true"></div>
 
 <!-- Villa chip -->
 <div class="chip" id="chip">
@@ -81,11 +78,11 @@
 <!-- Chapter rail -->
 <nav class="rail" aria-label="Chapters">
   <button type="button" data-jump="0"><span>Shore</span></button>
-  <button type="button" data-jump="0.25"><span>Lane</span></button>
-  <button type="button" data-jump="0.39"><span>Villa 09</span></button>
-  <button type="button" data-jump="0.535"><span>Inside</span></button>
-  <button type="button" data-jump="0.66"><span>Living</span></button>
-  <button type="button" data-jump="0.81"><span>Terrace</span></button>
+  <button type="button" data-jump="0.2"><span>Lane</span></button>
+  <button type="button" data-jump="0.34"><span>Villa 09</span></button>
+  <button type="button" data-jump="0.48"><span>Inside</span></button>
+  <button type="button" data-jump="0.61"><span>Living</span></button>
+  <button type="button" data-jump="0.78"><span>Terrace</span></button>
   <button type="button" data-jump="1"><span>Yours</span></button>
 </nav>
 
@@ -149,15 +146,15 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<footer class="foot">Rendered live in your browser. Marsa Noor is a concept, not a real listing.</footer>
+<footer class="foot">Marsa Noor is a concept, not a real listing.</footer>
 
 <div id="fallback" hidden>
   <p class="eyebrow">Marsa Noor · Ras Al Khaimah</p>
-  <h1>This flight needs WebGL.</h1>
-  <p>Your browser or device has 3D graphics switched off. Try a recent Chrome, Safari or Firefox with hardware acceleration on.</p>
+  <h1>The flight could not load.</h1>
+  <p>Check your connection and reload the page. If it keeps failing, try a recent Chrome, Safari or Firefox.</p>
 </div>
 
 <div id="track" aria-hidden="true"></div>
-<script type="module" src="app.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>
