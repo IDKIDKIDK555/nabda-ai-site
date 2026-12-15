@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marsa Noor — Villa 09, Lagoon Row</title>
+<meta name="description" content="Scroll to fly from the sky over a lagoon community into Villa 09: down the lane, through the front door, out to the pool.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="film" muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<div id="grain" aria-hidden="true"></div>
+
+<!-- Loader -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-mark">
+    <span class="lm-word">Marsa</span><span class="lm-word lm-it">Noor</span>
+  </div>
+  <div class="loader-bar"><i id="loadBar"></i></div>
+  <div class="loader-meta"><span id="loadStep">Raising the sun</span><span id="loadPct">0%</span></div>
+</div>
+
+<!-- Header -->
+<header class="top">
+  <a class="brand" href="#" data-jump="0" aria-label="Marsa Noor, back to the start">
+    <span>Marsa</span><em>Noor</em>
+  </a>
+  <div class="top-meta">Lagoon villas<span class="dot"></span>Ras Al Khaimah</div>
+  <button class="btn-ghost" id="enquire" type="button">Enquire</button>
+</header>
+
+<!-- Chapter copy -->
+<section class="copy" data-a="-1" data-b="0.1" id="c-shore">
+  <p class="eyebrow">Marsa Noor · Ras Al Khaimah</p>
+  <h1 class="title"><span>Drop</span> <span>your</span> <span><em>pin.</em></span></h1>
+  <p class="body">Villas on a lagoon that faces the sunrise. One is still free. Scroll, and we'll fly you to it.</p>
+</section>
+
+<section class="copy" data-a="0.15" data-b="0.27" id="c-lane">
+  <p class="eyebrow">Lane 03 · Lagoon Row</p>
+  <h2 class="title"><span>Water</span> <span>on</span> <span>one</span> <span>side.</span><br><span><em>Shade</em></span> <span>on</span> <span>the</span> <span>other.</span></h2>
+  <p class="body">Every plot on the east side backs onto the lagoon. Date palms line the whole lane.</p>
+</section>
+
+<section class="copy" data-a="0.3" data-b="0.4" id="c-villa">
+  <p class="eyebrow">Villa 09</p>
+  <h2 class="title"><span>The</span> <span>last</span> <span>one</span><br><span>on</span> <span>the</span> <span><em>water.</em></span></h2>
+  <p class="body">Five bedrooms, an infinity pool, and a front door taller than the ceiling of most homes. Walk in.</p>
+</section>
+
+<!-- Lane picker -->
+<aside class="lane-card" id="laneCard" aria-live="polite">
+  <div class="lc-top"><span class="lc-k">Choose your lane</span><span class="lc-live"><i></i>Live</span></div>
+  <div class="lc-num"><span id="laneNum">01</span></div>
+  <div class="lc-name" id="laneName">Dune Walk</div>
+  <div class="lc-rows">
+    <span data-lane="0"></span><span data-lane="1"></span><span data-lane="2"></span>
+  </div>
+</aside>
+
+<!-- Villa chip -->
+<div class="chip" id="chip">
+  <span class="chip-dot"></span>
+  <div><b>Villa 09 · Lagoon Row</b><small>5 bed · 8,240 ft² · On request</small></div>
+</div>
+
+<!-- Room label -->
+<div class="room" id="room" aria-live="polite">
+  <span class="room-k" id="roomK"></span>
+  <span class="room-v" id="roomV"></span>
+</div>
+
+<!-- Chapter rail -->
+<nav class="rail" aria-label="Chapters">
+  <button type="button" data-jump="0"><span>Shore</span></button>
+  <button type="button" data-jump="0.2"><span>Lane</span></button>
+  <button type="button" data-jump="0.34"><span>Villa 09</span></button>
+  <button type="button" data-jump="0.48"><span>Inside</span></button>
+  <button type="button" data-jump="0.61"><span>Living</span></button>
+  <button type="button" data-jump="0.78"><span>Terrace</span></button>
+  <button type="button" data-jump="1"><span>Yours</span></button>
+</nav>
+
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div class="hint" id="hint"><span>Scroll to fly in</span><i></i></div>
+
+<!-- Ask -->
+<div class="ask" id="ask" role="dialog" aria-labelledby="askT" aria-hidden="true">
+  <p class="eyebrow">Villa 09 · Lagoon Row</p>
+  <h2 id="askT">Is this your home?</h2>
+  <div class="ask-btns">
+    <button type="button" class="btn-solid" id="yes">Yes, it is</button>
+    <button type="button" class="btn-ghost" id="notyet">Not yet</button>
+  </div>
+</div>
+
+<!-- Villa card -->
+<div class="card" id="card" role="dialog" aria-labelledby="cardT" aria-hidden="true">
+  <div class="card-img"><img id="snap" alt="Villa 09 seen from the lagoon at sunrise"></div>
+  <div class="card-body">
+    <button type="button" class="card-x" id="cardX" aria-label="Close">×</button>
+    <div id="cardMain">
+      <p class="eyebrow accent">Welcome home</p>
+      <h2 id="cardT">Villa 09</h2>
+      <p class="card-sub">Lagoon Row · Marsa Noor</p>
+      <dl class="stats">
+        <div><dt>Bedrooms</dt><dd>5</dd></div>
+        <div><dt>Built-up</dt><dd>8,240 ft²</dd></div>
+        <div><dt>Plot</dt><dd>11,900 ft²</dd></div>
+        <div><dt>Handover</dt><dd>Q4 2027</dd></div>
+      </dl>
+      <div class="price"><span>Price</span><b>On request</b></div>
+      <div class="card-btns">
+        <button type="button" class="btn-solid" id="book">Book a private viewing</button>
+        <button type="button" class="btn-ghost" id="again">Fly again</button>
+      </div>
+    </div>
+    <form id="bookForm" class="book" hidden>
+      <p class="eyebrow accent">Private viewing</p>
+      <h3>Pick a morning on site.</h3>
+      <fieldset><legend>Day</legend><div class="opts" id="days"></div></fieldset>
+      <fieldset><legend>Time (Gulf Standard Time)</legend><div class="opts" id="times"></div></fieldset>
+      <label class="field"><span>Your name</span><input id="bname" name="name" autocomplete="name" required minlength="2" placeholder="Full name"></label>
+      <p class="form-err" id="ferr" role="alert"></p>
+      <div class="card-btns">
+        <button type="submit" class="btn-solid">Confirm viewing</button>
+        <button type="button" class="btn-ghost" id="bookBack">Back</button>
+      </div>
+    </form>
+    <div id="booked" class="booked" hidden>
+      <p class="eyebrow accent">Confirmed</p>
+      <h3 id="bookedT"></h3>
+      <p id="bookedP"></p>
+      <div class="card-btns">
+        <button type="button" class="btn-solid" id="ics">Add to calendar again</button>
+        <button type="button" class="btn-ghost" id="again2">Fly again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">Marsa Noor is a concept, not a real listing.</footer>
+
+<div id="fallback" hidden>
+  <p class="eyebrow">Marsa Noor · Ras Al Khaimah</p>
+  <h1>The flight could not load.</h1>
+  <p>Check your connection and reload the page. If it keeps failing, try a recent Chrome, Safari or Firefox.</p>
+</div>
+
+<div id="track" aria-hidden="true"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
